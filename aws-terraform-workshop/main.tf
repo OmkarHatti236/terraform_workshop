@@ -12,19 +12,11 @@ provider "aws" {
 }
 
 resource "aws_instance" "demo" {
-  ami           = "ami-07300d93018670078"
-  instance_type = "t3.micro"
+  ami           = var.ami
+  instance_type = var.instance_type
 
   tags = {
-    Name = "terraform-student"
-    Environment = "dev"
+    Name        = var.instance_name
+    Environment = var.environment
   }
-}
-
-output "instance_id" {
-  value = aws_instance.demo.id
-}
-
-output "public_ip" {
-  value = aws_instance.demo.public_ip
 }
